@@ -8,6 +8,40 @@
 // MotorR2              motor         9               
 // MotorR3              motor         10              
 // Controller1          controller                    
+// Inertial             inertial      17              
+// Pneumatics           digital_out   A               
+// ToggleSpinner        motor         5               
+// Distance14           distance      14              
+// LimitSwitchB         limit         B               
+// LiftMotorGroup       motor_group   6, 7            
+// ---- END VEXCODE CONFIGURED DEVICES ----
+// ---- START VEXCODE CONFIGURED DEVICES ----
+// Robot Configuration:
+// [Name]               [Type]        [Port(s)]
+// MotorL1              motor         18              
+// MotorL2              motor         19              
+// MotorL3              motor         20              
+// MotorR1              motor         8               
+// MotorR2              motor         9               
+// MotorR3              motor         10              
+// Controller1          controller                    
+// Inertial16           inertial      16              
+// Pneumatics           digital_out   A               
+// ToggleSpinner        motor         5               
+// Distance14           distance      14              
+// LimitSwitchB         limit         B               
+// LiftMotorGroup       motor_group   6, 7            
+// ---- END VEXCODE CONFIGURED DEVICES ----
+// ---- START VEXCODE CONFIGURED DEVICES ----
+// Robot Configuration:
+// [Name]               [Type]        [Port(s)]
+// MotorL1              motor         18              
+// MotorL2              motor         19              
+// MotorL3              motor         20              
+// MotorR1              motor         8               
+// MotorR2              motor         9               
+// MotorR3              motor         10              
+// Controller1          controller                    
 // Inertial2            inertial      2               
 // Pneumatics           digital_out   A               
 // ToggleSpinner        motor         5               
@@ -86,8 +120,7 @@ motor_group(MotorL1,MotorL2,MotorL3),
 motor_group(MotorR1,MotorR2,MotorR3),
 
 //Specify the PORT NUMBER of your inertial sensor, in PORT format (i.e. "PORT1", not simply "1"):
-PORT8,
-
+PORT17,
 //Input your wheel diameter. (4" omnis are actually closer to 4.125"):
 3.25,
 
@@ -204,22 +237,46 @@ void pre_auton() {
 void autonomous(void) {
   chassis.set_heading(0);
 /* flip ToggleSpinner below */
-chassis.drive_distance(8);
-ToggleSpinner.spinFor(forward,2,turns,true);
-chassis.drive_distance(-10);
-chassis.drive_distance(8);
-ToggleSpinner.spinFor(forward,2,turns,true);
-chassis.drive_distance(-10);
-/* toggle has been flipped */
-chassis.drive_distance(17);
+chassis.drive_timeout = 500;
+chassis.drive_distance(-5);
+ToggleSpinner.spinFor(reverse,2,turns,true);
+/* Loading 1st pin*/
+chassis.drive_timeout = 1000;
+chassis.drive_distance(18.8);
 chassis.turn_to_angle(90);
-LiftMotorGroup.spinFor(forward,4, seconds);
-/*chassis.drive_distance(14);
-chassis.drive_distance(-14);
-Score pin 
-chassis.turn_to_angle(-135);
-chassis.drive_distance(-23);
-Pick up cone 
+LiftMotorGroup.spinFor(reverse,0.25, turns,true);
+chassis.drive_timeout =1470;
+chassis.drive_distance(9);
+chassis.drive_max_voltage=3.5;
+chassis.drive_distance(3.2);
+vex::task::sleep(700);
+LiftMotorGroup.spinFor(forward,0.2,turns,true);
+Pneumatics.set(true);
+vex::task::sleep(700);
+/*Scored pin*/ 
+chassis.drive_max_voltage=10;
+chassis.drive_distance(-17);
+chassis.turn_to_angle(47);
+chassis.drive_max_voltage=10;
+chassis.drive_timeout =1150;
+chassis.drive_distance(19);
+chassis.drive_max_voltage=3;
+chassis.drive_distance(5);
+Pneumatics.set(false);
+/*Picking up cone*/
+LiftMotorGroup.spinFor(reverse,0.45, turns,true);
+chassis.drive_max_voltage=7;
+chassis.drive_distance(6.5);
+chassis.turn_max_voltage=7;
+chassis.turn_to_angle(170);
+chassis.drive_max_voltage=12;
+chassis.drive_distance(9);
+chassis.drive_max_voltage=3;
+chassis.drive_distance(4);
+LiftMotorGroup.spinFor(forward,0.25, turns,true);
+Pneumatics.set(true);
+
+/*Picking up cone
 chassis.turn_to_angle(0);
 chassis.drive_distance(-15);
 chassis.drive_distance(15);

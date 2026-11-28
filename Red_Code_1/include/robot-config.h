@@ -10,7 +10,7 @@ extern motor MotorR1;
 extern motor MotorR2;
 extern motor MotorR3;
 extern controller Controller1;
-extern inertial Inertial2;
+extern inertial Inertial;
 extern digital_out Pneumatics;
 extern motor ToggleSpinner;
 extern distance Distance14;
