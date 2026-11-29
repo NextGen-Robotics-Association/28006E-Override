@@ -235,6 +235,7 @@ void pre_auton() {
  */
 }
 void autonomous(void) {
+  default_constants();
   chassis.set_heading(0);
 /* flip ToggleSpinner below */
 chassis.drive_timeout = 500;
